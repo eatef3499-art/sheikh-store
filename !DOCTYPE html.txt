@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الشيخ للأجهزة الكهربائية</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:#fff8f0; }
+header { background:#FF6F00; color:white; padding:20px; text-align:center; }
+nav a { color:white; margin:0 15px; text-decoration:none; font-weight:bold; }
+#search-container { text-align:center; padding:20px; }
+#search-input { width:50%; padding:10px; border-radius:5px; border:1px solid #ccc; }
+#search-results { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:20px; padding:20px; }
+.products, .product-details, .shipping { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:20px; padding:20px; }
+.product, .product-detail { background:white; padding:15px; border-radius:10px; box-shadow:0 5px 15px rgba(255,111,0,0.3); text-align:center; transition: transform 0.3s, box-shadow 0.3s; }
+.product:hover, .product-detail:hover { transform: translateY(-5px); box-shadow:0 10px 20px rgba(255,111,0,0.5); }
+.product img, .product-detail img { width:100%; height:200px; object-fit:cover; border-radius:10px; }
+.product h3, .product-detail h3 { margin:10px 0; color:#FF6F00; }
+.product p, .product-detail p { margin:5px 0; color:#388E3C; font-weight:bold; font-size:1.1em; }
+.product button, .product-detail button { background:#FF6F00; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; font-weight:bold; transition: background 0.3s; }
+.product button:hover, .product-detail button:hover { background:#E65100; }
+#cart { position:fixed; top:20px; right:20px; background:white; padding:15px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.2); width:300px; }
+#cart h2 { margin-top:0; font-size:1.2em; color:#FF6F00; }
+#cart ul { list-style:none; padding:0; max-height:200px; overflow-y:auto; }
+#cart li { margin-bottom:5px; font-weight:bold; display:flex; justify-content: space-between; }
+#cart-total { margin-top:10px; font-weight:bold; color:#388E3C; }
+.cart-btn { margin-top:5px; background:#388E3C; color:white; border:none; padding:5px; border-radius:3px; cursor:pointer; font-weight:bold; }
+.cart-btn:hover { background:#2E7D32; }
+#checkout { margin-top:10px; background:#007BFF; color:white; border:none; padding:10px; width:100%; border-radius:5px; cursor:pointer; font-weight:bold; }
+#checkout:hover { background:#0056b3; }
+.shipping { grid-template-columns: 1fr; }
+.shipping select, .shipping input { padding:10px; margin:5px 0; width:100%; border-radius:5px; border:1px solid #ccc; }
+.shipping button { background:#FF6F00; color:white; border:none; padding:10px; width:100%; border-radius:5px; cursor:pointer; font-weight:bold; }
+.shipping button:hover { background:#E65100; }
+footer { background:#222; color:white; text-align:center; padding:10px; margin-top:20px; }
+</style>
+</head>
+<body>
+<header>
+<h1>الشيخ للأجهزة الكهربائية</h1>
+<nav>
+<a href="#search-container">بحث</a>
+<a href="#products-section">المنتجات</a>
+<a href="#shipping-section">الشحن</a>
+<a href="#contact">تواصل معنا</a>
+</nav>
+</header>
+
+<section id="search-container">
+<input type="text" id="search-input" placeholder="ابحث عن أي جهاز كهربائي..." oninput="searchProducts()">
+</section>
+<section id="search-results"></section>
+
+<section class="products" id="products-section">
+<div class="product" data-price="8000">
+<img src="https://via.placeholder.com/250x200.png?text=ثلاجة" alt="ثلاجة">
+<h3>ثلاجة 300 لتر</h3>
+<p>8000 جنيه</p>
+<button onclick="showDetails(this)">عرض التفاصيل</button>
+</div>
+<div class="product" data-price="5000">
+<img src="https://via.placeholder.com/250x200.png?text=غسالة" alt="غسالة">
+<h3>غسالة أوتوماتيك</h3>
+<p>5000 جنيه</p>
+<button onclick="showDetails(this)">عرض التفاصيل</button>
+</div>
+<div class="product" data-price="2500">
+<img src="https://via.placeholder.com/250x200.png?text=ميكروويف" alt="ميكروويف">
+<h3>ميكروويف 25 لتر</h3>
+<p>2500 جنيه</p>
+<button onclick="showDetails(this)">عرض التفاصيل</button>
+</div>
+</section>
+
+<section class="product-details" id="product-details" style="display:none;"></section>
+
+<div id="cart">
+<h2>السلة</h2>
+<ul id="cart-items"></ul>
+<div id="cart-total">المجموع: 0 جنيه</div>
+<button id="checkout" onclick="payWithWallet()">الدفع بالمحفظة الإلكترونية</button>
+</div>
+
+<section class="shipping" id="shipping-section">
+<h2>الشحن لمحافظات قناة السويس</h2>
+<select id="province">
+<option value="بورسعيد">بورسعيد - 50 جنيه</option>
+<option value="الإسماعيلية">الإسماعيلية - 70 جنيه</option>
+<option value="السويس">السويس - 60 جنيه</option>
+</select>
+<button onclick="calculateShipping()">احسب المجموع مع الشحن</button>
+<div id="shipping-total"></div>
+</section>
+
+<footer>
+جميع الحقوق محفوظة &copy; 2025 الشيخ للأجهزة الكهربائية
+</footer>
+
+<script>
+let cart = [];
+const shippingPrices = { 'بورسعيد':50, 'الإسماعيلية':70, 'السويس':60 };
+const products = [
+    {name:'ثلاجة 300 لتر', price:8000},
+    {name:'غسالة أوتوماتيك', price:5000},
+    {name:'ميكروويف 25 لتر', price:2500}
+];
+
+function addToCart(button, price, name) {
+    const existing = cart.find(item => item.name === name);
+    if(existing){ existing.quantity += 1; } else { cart.push({name, price, quantity:1}); }
+    renderCart();
+}
+
+function showDetails(button){
+    const productDiv = button.parentElement;
+    const name = productDiv.querySelector('h3').innerText;
+    const price = parseInt(productDiv.getAttribute('data-price'));
+    const detailsSection = document.getElementById('product-details');
+    detailsSection.style.display = 'grid';
+    detailsSection.innerHTML = `
+        <div class='product-detail'>
+        <img src='https://via.placeholder.com/250x200.png?text=${name}' alt='${name}'>
+        <h3>${name}</h3>
+        <p>السعر: ${price} جنيه</p>
+        <p>مواصفات: جودة عالية، ضمان سنة واحدة، تصميم عصري.</p>
+        <button onclick='addToCart(this, ${price}, "${name}")'>أضف للسلة</button>
+        </div>
+    `;
+}
+
+function removeFromCart(name){ cart = cart.filter(item => item.name !== name); renderCart(); }
+function updateQuantity(name, delta){ const item = cart.find(item => item.name === name); if(item){ item.quantity += delta; if(item.quantity <=0) removeFromCart(name);} renderCart(); }
+function renderCart(){
+    const cartItems = document.getElementById('cart-items'); cartItems.innerHTML = '';
+    let total = 0;
+    cart.forEach(item=>{
+        const li = document.createElement('li');
+        li.innerHTML = `${item.name} - ${item.price} جنيه x ${item.quantity} <span>
+            <button class='cart-btn' onclick='updateQuantity("${item.name}",1)'>+</button>
+            <button class='cart-btn' onclick='updateQuantity("${item.name}",-1)'>-</button>
+            <button class='cart-btn' onclick='removeFromCart("${item.name}")'>إزالة</button>
+        </span>`;
+        cartItems.appendChild(li);
+        total += item.price * item.quantity;
+    });
+    document.getElementById('cart-total').innerText = `المجموع: ${total} جنيه`;
+}
+
+function payWithWallet(){
+    if(cart.length === 0){ alert('السلة فارغة!'); return; }
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity,0);
+    const confirmPayment = confirm(`هل تريد الدفع بالمحفظة الإلكترونية؟\nالمبلغ الكلي: ${total} جنيه`);
+    if(confirmPayment){ alert('تم الدفع بنجاح!'); cart=[]; renderCart(); } else { alert('تم إلغاء الدفع.'); }
+}
+
+function calculateShipping(){
+    const province = document.getElementById('province').value;
+    const shippingCost = shippingPrices[province];
+    const totalCart = cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+    const totalWithShipping = totalCart + shippingCost;
+    document.getElementById('shipping-total').innerText = `تكلفة الشحن: ${shippingCost} جنيه\nالمجموع الكلي مع الشحن: ${totalWithShipping} جنيه`;
+}
+
+function searchProducts(){
+    const query = document.getElementById('search-input').value.toLowerCase();
+    const resultsSection = document.getElementById('search-results');
+    resultsSection.innerHTML = '';
+    const filtered = products.filter(p => p.name.toLowerCase().includes(query));
+    filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'product';
+        div.setAttribute('data-price', item.price);
+        div.innerHTML = `
+            <img src='https://via.placeholder.com/250x200.png?text=${item.name}' alt='${item.name}'>
+            <h3>${item.name}</h3>
+            <p>${item.price} جنيه</p>
+            <button onclick='showDetails(this)'>عرض التفاصيل</button>
+        `;
+        resultsSection.appendChild(div);
+    });
+}
+</script>
+</body>
+</html>
